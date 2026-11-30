@@ -17,7 +17,6 @@ import sqlite3
 
 import yaml
 
-import re
 import subprocess
 from pathlib import Path
 
@@ -26,7 +25,6 @@ NOTIFICATION_API_KEY = os.environ.get("REPORTAUDIT_NOTIFICATION_API_KEY", "")
 SMTP_PASSWORD = os.environ.get("REPORTAUDIT_SMTP_PASSWORD", "")
 
 RUTA_DB = os.path.join(os.path.dirname(__file__), "..", "reportes.db")
-NOMBRE_HTML_VALIDO = re.compile(r"\w[\w.-]*\.html", re.ASCII)
 
 def cargar_configuracion(ruta_config):
     """Carga la configuración del servicio desde un archivo YAML."""
@@ -53,7 +51,18 @@ def convertir_a_pdf(nombre_archivo):
     """Convierte un reporte HTML a PDF usando la utilidad del sistema."""
     archivo = Path(nombre_archivo).name
 
-    if archivo != nombre_archivo or not NOMBRE_HTML_VALIDO.fullmatch(archivo):
+    if archivo != nombre_archivo or not archivo.endswith(".html") or len(archivo) <= 5:
+        raise ValueError("Nombre de archivo no válido")
+
+    base = archivo[:-5]
+    if not (base[0].isascii() and (base[0].isalnum() or base[0] == "_")):
+        raise ValueError("Nombre de archivo no válido")
+
+    if any(
+        not caracter.isascii()
+        or not (caracter.isalnum() or caracter in "_.-")
+        for caracter in base[1:]
+    ):
         raise ValueError("Nombre de archivo no válido")
 
     salida = archivo + ".pdf"
