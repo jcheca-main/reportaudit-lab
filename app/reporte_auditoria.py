@@ -26,7 +26,7 @@ NOTIFICATION_API_KEY = os.environ.get("REPORTAUDIT_NOTIFICATION_API_KEY", "")
 SMTP_PASSWORD = os.environ.get("REPORTAUDIT_SMTP_PASSWORD", "")
 
 RUTA_DB = os.path.join(os.path.dirname(__file__), "..", "reportes.db")
-NOMBRE_HTML_VALIDO = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_.-]*\.html$")
+NOMBRE_HTML_VALIDO = re.compile(r"\w[\w.-]*\.html", re.ASCII)
 
 def cargar_configuracion(ruta_config):
     """Carga la configuración del servicio desde un archivo YAML."""
@@ -51,12 +51,14 @@ def buscar_reportes_cliente(nombre_cliente, ruta_db=RUTA_DB):
 
 def convertir_a_pdf(nombre_archivo):
     """Convierte un reporte HTML a PDF usando la utilidad del sistema."""
-    if not NOMBRE_HTML_VALIDO.match(Path(nombre_archivo).name):
+    archivo = Path(nombre_archivo).name
+
+    if archivo != nombre_archivo or not NOMBRE_HTML_VALIDO.fullmatch(archivo):
         raise ValueError("Nombre de archivo no válido")
 
-    salida = nombre_archivo + ".pdf"
+    salida = archivo + ".pdf"
     try:
-        subprocess.run(["wkhtmltopdf", nombre_archivo, salida], check=False)
+        subprocess.run(["wkhtmltopdf", archivo, salida], check=False)
     except FileNotFoundError:
         print("Aviso: wkhtmltopdf no está instalado; no se generó el PDF.")
     return salida
