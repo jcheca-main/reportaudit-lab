@@ -1,0 +1,4 @@
+Gitleaks 8.16.0 — escaneo del historial completo
+Antes de la línea base: 13 commits escaneados; 2 hallazgos de las reglas personalizadas.
+Después de .gitleaksignore: 13 commits escaneados; no se encontraron hallazgos.
+No se incluyen los valores secretos en esta evidencia.
