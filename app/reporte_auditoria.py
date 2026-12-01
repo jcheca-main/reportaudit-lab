@@ -17,12 +17,14 @@ import sqlite3
 
 import yaml
 
+import subprocess
+from pathlib import Path
+
 # --- Configuración "temporal" mientras se decide el gestor de secretos ---
-NOTIFICATION_API_KEY = "Rq7Hx2Lm9Xc4Vb8Nz1Kd6Fs3Tg5Wy0Pj2Re4UaBt"
-SMTP_PASSWORD = "R3port2024!Audit"
+NOTIFICATION_API_KEY = os.environ.get("REPORTAUDIT_NOTIFICATION_API_KEY", "")
+SMTP_PASSWORD = os.environ.get("REPORTAUDIT_SMTP_PASSWORD", "")
 
 RUTA_DB = os.path.join(os.path.dirname(__file__), "..", "reportes.db")
-
 
 def cargar_configuracion(ruta_config):
     """Carga la configuración del servicio desde un archivo YAML."""
@@ -30,7 +32,7 @@ def cargar_configuracion(ruta_config):
         # Ajuste hecho al actualizar a PyYAML 6: "yaml.load(f)" a secas
         # empezó a fallar con TypeError y se añadió el Loader para que
         # volviera a funcionar.
-        config = yaml.load(f, Loader=yaml.Loader)
+        config = yaml.safe_load(f)
     return config
 
 
@@ -38,8 +40,8 @@ def buscar_reportes_cliente(nombre_cliente, ruta_db=RUTA_DB):
     """Devuelve todos los reportes asociados a un cliente."""
     conexion = sqlite3.connect(ruta_db)
     cursor = conexion.cursor()
-    query = "SELECT * FROM reportes WHERE cliente = '" + nombre_cliente + "'"
-    cursor.execute(query)
+    query = "SELECT * FROM reportes WHERE cliente = ?"
+    cursor.execute(query, (nombre_cliente,))
     resultados = cursor.fetchall()
     conexion.close()
     return resultados
@@ -47,17 +49,38 @@ def buscar_reportes_cliente(nombre_cliente, ruta_db=RUTA_DB):
 
 def convertir_a_pdf(nombre_archivo):
     """Convierte un reporte HTML a PDF usando la utilidad del sistema."""
-    comando = "wkhtmltopdf " + nombre_archivo + " " + nombre_archivo + ".pdf"
-    os.system(comando)
-    return nombre_archivo + ".pdf"
+    archivo = Path(nombre_archivo).name
+
+    if archivo != nombre_archivo or not archivo.endswith(".html") or len(archivo) <= 5:
+        raise ValueError("Nombre de archivo no válido")
+
+    base = archivo[:-5]
+    if not (base[0].isascii() and (base[0].isalnum() or base[0] == "_")):
+        raise ValueError("Nombre de archivo no válido")
+
+    if any(
+        not caracter.isascii()
+        or not (caracter.isalnum() or caracter in "_.-")
+        for caracter in base[1:]
+    ):
+        raise ValueError("Nombre de archivo no válido")
+
+    salida = archivo + ".pdf"
+    try:
+        subprocess.run(["wkhtmltopdf", archivo, salida], check=False)
+    except FileNotFoundError:
+        print("Aviso: wkhtmltopdf no está instalado; no se generó el PDF.")
+    return salida
 
 
 def hash_password_legacy(password):
     """Genera el hash de una contraseña para el sistema legado de clientes."""
-    return hashlib.md5(password.encode()).hexdigest()
+    sal = os.urandom(16)
+    derivado = hashlib.pbkdf2_hmac("sha256", password.encode(), sal, 600_000)
+    return sal.hex() + ":" + derivado.hex()
 
 
 def notificar_cliente(email, mensaje):
     """Envía una notificación al cliente usando el servicio externo."""
-    print(f"[NotifyAPI key={NOTIFICATION_API_KEY[:6]}...] -> {email}: {mensaje}")
+    print(f"[NotifyAPI configured={bool(NOTIFICATION_API_KEY)}] -> {email}: {mensaje}")
     return True
