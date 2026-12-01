@@ -110,6 +110,10 @@ Evidencias: `docs/evidencias/sbom-despues.cyclonedx.json`, `docs/evidencias/gryp
 
 ---
 
+### Q.3 — Simulacro de divulgación privada
+
+Un colaborador probó el formulario privado de GitHub con un informe sintético. El informe se recibió de forma privada y se cerró como simulacro, sin publicar un advisory ni abrir un issue público. No se incluyeron secretos ni detalles de una vulnerabilidad real.
+
 ## Preguntas de comprobación (Sección 7 de la guía)
 
 1.
@@ -136,8 +140,8 @@ Evidencias: `docs/evidencias/sbom-despues.cyclonedx.json`, `docs/evidencias/gryp
 | #5 | Remediate the findings of the security audit | #21 |
 | #6 | Upgrade the vulnerable dependencies | #20 |
 | #7 | Publish the audit log and the before/after evidence | #22 |
-| #8 | Detect ReportAudit credentials in the whole Git history | |
-| #9 | Make SCA and secret scanning required checks on main | |
-| #10 | Publish a security policy and a private vulnerability reporting channel | |
+| #8 | Detect ReportAudit credentials in the whole Git history | #23 |
+| #9 | Make SCA and secret scanning required checks on main | #24 |
+| #10 | Publish a security policy and a private vulnerability reporting channel | #25 |
 | #11 | Release v1.0.0 with an SBOM and signed provenance | |
 | #12 | Measure supply-chain maturity with OpenSSF Scorecard | |
