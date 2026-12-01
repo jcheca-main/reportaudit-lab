@@ -114,6 +114,19 @@ Evidencias: `docs/evidencias/sbom-despues.cyclonedx.json`, `docs/evidencias/gryp
 
 Un colaborador probó el formulario privado de GitHub con un informe sintético. El informe se recibió de forma privada y se cerró como simulacro, sin publicar un advisory ni abrir un issue público. No se incluyeron secretos ni detalles de una vulnerabilidad real.
 
+## Parte R — Publicación y verificación de v1.0.0
+
+La release [ReportAudit v1.0.0](https://github.com/jcheca-main/reportaudit-lab/releases/tag/v1.0.0) se generó desde la etiqueta anotada `v1.0.0` con el workflow `.github/workflows/publicar-version.yml`.
+
+Incluye el archivo fuente, el SBOM CycloneDX, `SHA256SUMS` y las attestations de procedencia y del SBOM.
+
+- `sha256sum -c SHA256SUMS`: comprobación correcta para el paquete y el SBOM.
+- Procedencia: `Verification succeeded!`; repositorio `jcheca-main/reportaudit-lab`, workflow `.github/workflows/publicar-version.yml` y etiqueta `v1.0.0`.
+- Attestation del SBOM CycloneDX: `Verification succeeded!`.
+- Prueba de manipulación: al añadir `puerta trasera` a una copia del paquete, cambió su SHA-256 y GitHub no encontró una attestation para ese digest. La verificación falló, como se esperaba.
+
+Evidencias: `docs/evidencias/release-v1.0.0-verificacion.png` y `docs/evidencias/release-v1.0.0-manipulacion.png`.
+
 ## Preguntas de comprobación (Sección 7 de la guía)
 
 1.
@@ -142,6 +155,6 @@ Un colaborador probó el formulario privado de GitHub con un informe sintético.
 | #7 | Publish the audit log and the before/after evidence | #22 |
 | #8 | Detect ReportAudit credentials in the whole Git history | #23 |
 | #9 | Make SCA and secret scanning required checks on main | #24 |
-| #10 | Publish a security policy and a private vulnerability reporting channel | #25 |
-| #11 | Release v1.0.0 with an SBOM and signed provenance | |
+| #10 | Publish a security policy and a private vulnerability reporting channel | #25 y #26 |
+| #11 | Release v1.0.0 with an SBOM and signed provenance | #27, release v1.0.0 |
 | #12 | Measure supply-chain maturity with OpenSSF Scorecard | |
