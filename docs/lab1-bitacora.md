@@ -87,13 +87,6 @@ En requirements.in hay 2 dependencias directas: Flask y PyYAML. En el SBOM apare
 | flask | 3.0.0 | Directa (`requirements.in`) | CVE-2026-27205 / GHSA-68rp-wp8r-4726 | Low | 3.1.3 | No parece explotable: la aplicación no accede a `session`; el aviso depende del uso de sesiones y de cómo la caché maneja cookies. | Actualizar con Dependabot. |
 
 
-**Comparación con Dependabot** (Parte H): ¿las alertas coinciden con Grype? Explica
-cualquier diferencia.
-
-**Documento VEX:** copia `plantillas/reportaudit.openvex.json` a
-`docs/evidencias/`, rellénalo, enlázalo aquí y resume en una frase la
-justificación.
-
 
 
 ---
@@ -142,7 +135,7 @@ Evidencias: `docs/evidencias/sbom-despues.cyclonedx.json`, `docs/evidencias/gryp
 | #4 | Enable Dependabot alerts and security updates | #17 |
 | #5 | Remediate the findings of the security audit | #21 |
 | #6 | Upgrade the vulnerable dependencies | #20 |
-| #7 | Publish the audit log and the before/after evidence | |
+| #7 | Publish the audit log and the before/after evidence | #22 |
 | #8 | Detect ReportAudit credentials in the whole Git history | |
 | #9 | Make SCA and secret scanning required checks on main | |
 | #10 | Publish a security policy and a private vulnerability reporting channel | |

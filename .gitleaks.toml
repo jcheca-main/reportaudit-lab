@@ -1,0 +1,18 @@
+title = "ReportAudit custom secret detection"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "reportaudit-notification-api-key"
+description = "Hardcoded ReportAudit notification API key"
+regex = '''NOTIFICATION_API_KEY\s*=\s*["']([^"']{8,})["']'''
+secretGroup = 1
+keywords = ["NOTIFICATION_API_KEY"]
+
+[[rules]]
+id = "reportaudit-smtp-password"
+description = "Hardcoded ReportAudit SMTP password"
+regex = '''SMTP_PASSWORD\s*=\s*["']([^"']{8,})["']'''
+secretGroup = 1
+keywords = ["SMTP_PASSWORD"]
