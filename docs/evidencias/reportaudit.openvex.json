@@ -1,0 +1,22 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://github.com/jcheca-main/reportaudit-lab/vex/2026-001",
+  "author": "Julio Checa <jcheca@alu.ucam.edu>",
+  "timestamp": "2026-11-30T22:08:36Z",
+  "version": 1,
+  "statements": [
+    {
+      "vulnerability": {
+        "name": "CVE-2024-34069"
+      },
+      "products": [
+        {
+          "@id": "pkg:pypi/werkzeug@3.0.1"
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "En app/servicio.py:64, el servicio se inicia con debug=False. Por tanto, el depurador de Werkzeug afectado por esta vulnerabilidad no está activado y su código vulnerable no se ejecuta en ReportAudit."
+    }
+  ]
+}
