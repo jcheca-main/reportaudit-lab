@@ -217,7 +217,7 @@ Se creó `docs/cra/expediente-evidencias.md` para relacionar doce requisitos con
 
 Los cinco enlaces revisados en el navegador abrieron correctamente: release v1.0.0, SBOM posterior, informe de Grype posterior, `SECURITY.md` y workflow de Scorecard. El borrador del simulacro privado solo es visible para colaboradores.
 
-El Issue #13, “Build the CRA evidence index”, está abierto mientras se prepara y revisa el PR de esta parte.
+El Issue #13, “Build the CRA evidence index”, se cerró al fusionar el PR #30.
 
 ---
 
@@ -292,4 +292,4 @@ El Issue #13, “Build the CRA evidence index”, está abierto mientras se prep
 | #10 | Publish a security policy and a private vulnerability reporting channel | PR #25 y PR #26 |
 | #11 | Release v1.0.0 with an SBOM and signed provenance | PR #27; release `v1.0.0`; verificación documentada en PR #28 |
 | #12 | Measure supply-chain maturity with OpenSSF Scorecard | PR #29 |
-| #13 | Build the CRA evidence index |  |
+| #13 | Build the CRA evidence index | #30 |
