@@ -2,12 +2,13 @@
 
 ## Supported Versions
 
-This is a course lab project. No stable releases have been published yet.
+This is a course lab project. Security fixes are applied to `main`.
+The `v1.0.x` release line is supported while the course is active.
 
 | Version | Supported |
 | --- | --- |
 | `main` | Yes |
-| Released versions | None yet |
+| `v1.0.x` | Yes |
 
 ## Reporting a Vulnerability
 
